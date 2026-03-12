@@ -1,6 +1,7 @@
 class CurrencyConverter {
     constructor() {
-        this.baseUrl = window.location.origin + '/api';
+        const appBase = window.location.pathname.startsWith('/rate-exchanges') ? '/rate-exchanges' : '';
+        this.baseUrl = `${window.location.origin}${appBase}/api`;
         this.cacheDuration = 30 * 60 * 1000; // 30分钟缓存
         this.currencies = ['CNY', 'USD', 'EUR', 'JPY', 'GBP', 'HKD'];
         this.exchangeRates = {};
